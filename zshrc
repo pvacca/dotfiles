@@ -4,8 +4,14 @@ export PROMPT
 LSCOLORS=Exfxcxdxbxegedabagacad
 export LSCOLORS
 
+PATH="$HOME/.local/bin:$PATH"
+export PATH
+
 EDITOR=vim
 export EDITOR
+
+GPG_TTY=$(tty)
+export GPG_TTY
 
 ## Improved arrow key search with history
 autoload -Uz up-line-or-beginning-search
@@ -30,6 +36,9 @@ alias ll='ls -Olp'
 alias lll='ls -Olap'
 alias grep='grep -G'
 
+alias gl='git log --pretty=oneline'
+alias pushup='git push --set-upstream origin "$(git rev-parse --abbrev-ref HEAD)"'
+
 alias pipup='python3 -m pip install -U pip && pip3 install -U wheel setuptools'
 alias runpy='pipenv run python3'
 
@@ -42,3 +51,7 @@ alias dorm='docker rm'
 alias dospf='docker system prune -f'
 alias doi='docker images'
 alias dov='docker volumes'
+
+alias activ8='source ~/.creeps/.venv/bin/activate'
+alias dx=deactivate
+alias dbme='cd ~/.creeps/dbme'
